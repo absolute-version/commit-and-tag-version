@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [13.5.1](https://github.com/absolute-version/commit-and-tag-version/compare/v13.5.0...v13.5.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* declare Node.js 22.12 as the minimum supported version ([#373](https://github.com/absolute-version/commit-and-tag-version/issues/373)) ([8c20188](https://github.com/absolute-version/commit-and-tag-version/commit/8c20188acb0621cea6bf31e0fc5372b78deee373))
+
 ## [13.5.0](https://github.com/absolute-version/commit-and-tag-version/compare/v13.4.0...v13.5.0) (2026-11-25)
 
 
