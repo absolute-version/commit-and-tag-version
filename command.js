@@ -69,6 +69,12 @@ const yargs = createYargs(hideBin(process.argv))
     type: 'boolean',
     default: defaults.commitAll,
   })
+  .option('stage-all', {
+    describe:
+      'Stage all changes in the working tree (git add --all) and commit them in the release commit',
+    type: 'boolean',
+    default: defaults.stageAll,
+  })
   .option('silent', {
     describe: "Don't print logs and errors",
     type: 'boolean',

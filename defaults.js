@@ -7,6 +7,7 @@ const defaults = {
   signoff: false,
   noVerify: false,
   commitAll: false,
+  stageAll: false,
   silent: false,
   tagPrefix: 'v',
   releaseCount: 1,
