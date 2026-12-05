@@ -548,6 +548,11 @@ If you want to commit generated artifacts in the release commit, you can use the
 }
 ```
 
+To stage and commit every change in the working tree instead, use the `--stage-all` flag (or `"stageAll": true` in your configuration). It runs `git add --all` before the release commit.
+
+> [!WARNING]
+> `--stage-all` puts every modified, deleted and untracked (but not ignored) file in the release commit, including changes you did not mean to release. Check `git status` first, or prefer `--commit-all` with the files you stage yourself.
+
 ### Dry Run Mode
 
 running `commit-and-tag-version` with the flag `--dry-run` allows you to see what
