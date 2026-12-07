@@ -65,7 +65,7 @@
     "detect-indent": "^7.0.2",
     "detect-newline": "^4.0.1",
     "dotgitignore": "^2.1.0",
-    "fast-xml-parser": "^5.11.2",
+    "fast-xml-parser": "^5.12.1",
     "figures": "^6.1.0",
     "find-up": "^8.0.0",
     "semver": "^7.8.6",
