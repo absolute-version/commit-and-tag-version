@@ -195,6 +195,112 @@ describe('git', function () {
     expect(content).not.toMatch(/legacy header format/);
   });
 
+  describe('--stage-all', function () {
+    beforeEach(function () {
+      fs.writeFileSync('TRACKED.md', 'tracked\n', 'utf-8');
+      fs.writeFileSync('REMOVED.md', 'removed\n', 'utf-8');
+      shell.exec('git add package.json TRACKED.md REMOVED.md');
+      shell.exec('git commit -m "chore: add files"');
+      fs.writeFileSync('TRACKED.md', 'tracked and modified\n', 'utf-8');
+      fs.rmSync('REMOVED.md');
+      fs.writeFileSync('UNTRACKED.md', 'untracked\n', 'utf-8');
+    });
+
+    function filesInReleaseCommit() {
+      return shell
+        .exec('git show --name-status --format= HEAD')
+        .stdout.trim()
+        .split('\n');
+    }
+
+    it('stages and commits every change in the working tree', async function () {
+      mock({ bump: 'patch', changelog: 'release 1.0.1\n', tags: ['v1.0.0'] });
+      await exec('--stage-all');
+
+      expect(shell.exec('git status --porcelain').stdout).toEqual('');
+      expect(filesInReleaseCommit()).toEqual(
+        expect.arrayContaining([
+          'M\tTRACKED.md',
+          'D\tREMOVED.md',
+          'A\tUNTRACKED.md',
+          'M\tpackage.json',
+          'A\tCHANGELOG.md',
+        ]),
+      );
+      expect(shell.exec('git log --oneline -n1').stdout).toMatch(
+        /chore\(release\): 1\.0\.1/,
+      );
+      verifyLogPrinted('all changed files');
+    });
+
+    it('can be set as stageAll in a configuration file', async function () {
+      fs.writeFileSync(
+        '.versionrc.json',
+        JSON.stringify({ stageAll: true }),
+        'utf-8',
+      );
+      mock({ bump: 'patch', changelog: 'release 1.0.1\n', tags: ['v1.0.0'] });
+      await exec('');
+
+      expect(shell.exec('git status --porcelain').stdout).toEqual('');
+      expect(filesInReleaseCommit()).toEqual(
+        expect.arrayContaining(['M\tTRACKED.md', 'A\tUNTRACKED.md']),
+      );
+    });
+
+    it('stages nothing extra when stageAll in a configuration file is not true', async function () {
+      fs.writeFileSync(
+        '.versionrc.json',
+        JSON.stringify({ stageAll: [] }),
+        'utf-8',
+      );
+      mock({ bump: 'patch', changelog: 'release 1.0.1\n', tags: ['v1.0.0'] });
+      await exec('');
+
+      expect(filesInReleaseCommit().sort()).toEqual([
+        'A\tCHANGELOG.md',
+        'M\tpackage.json',
+      ]);
+      expect(shell.exec('git diff --cached --name-only').stdout).toEqual('');
+      verifyLogNotPrinted('all changed files');
+    });
+
+    it('commits the changes when the bump and changelog are skipped', async function () {
+      mock({ bump: 'patch', tags: ['v1.0.0'] });
+      await exec('--stage-all --skip.bump --skip.changelog');
+
+      expect(shell.exec('git status --porcelain').stdout).toEqual('');
+      expect(filesInReleaseCommit().sort()).toEqual([
+        'A\tUNTRACKED.md',
+        'D\tREMOVED.md',
+        'M\tTRACKED.md',
+      ]);
+      verifyLogPrinted('all changed files');
+      verifyLogNotPrinted('%s');
+    });
+
+    it('leaves unstaged changes out of the commit without it', async function () {
+      mock({ bump: 'patch', changelog: 'release 1.0.1\n', tags: ['v1.0.0'] });
+      await exec('--commit-all');
+
+      expect(filesInReleaseCommit().sort()).toEqual([
+        'A\tCHANGELOG.md',
+        'M\tpackage.json',
+      ]);
+      verifyLogNotPrinted('all changed files');
+    });
+
+    it('stages nothing in dry-run mode', async function () {
+      mock({ bump: 'patch', changelog: 'release 1.0.1\n', tags: ['v1.0.0'] });
+      await exec('--stage-all --dry-run');
+
+      expect(shell.exec('git diff --cached --name-only').stdout).toEqual('');
+      expect(shell.exec('git log --oneline -n1').stdout).toMatch(
+        /chore: add files/,
+      );
+    });
+  });
+
   it('does not run git hooks if the --no-verify flag is passed', async function () {
     fs.writeFileSync(
       '.git/hooks/pre-commit',
