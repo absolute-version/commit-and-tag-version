@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [13.6.1](https://github.com/absolute-version/commit-and-tag-version/compare/v13.6.0...v13.6.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* leave reverted commits out of the changelog ([#386](https://github.com/absolute-version/commit-and-tag-version/issues/386)) ([70211ae](https://github.com/absolute-version/commit-and-tag-version/commit/70211ae7954a9408c0da1de8ce24ec58d5b987a1))
+
 ## [13.6.0](https://github.com/absolute-version/commit-and-tag-version/compare/v13.5.0...v13.6.0) (2026-12-08)
 
 
