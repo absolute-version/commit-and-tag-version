@@ -192,8 +192,9 @@ You can configure `commit-and-tag-version` either by:
 
 - If you are using a `.versionrc.js`, `.versionrc.cjs` or `.versionrc.mjs` your default export must be a configuration object, or a function returning a configuration object. Both CommonJS and ES module configs are supported.
 
-Any of the command line parameters accepted by `commit-and-tag-version` can instead
-be provided via configuration. Please refer to the [conventional-changelog-config-spec](https://github.com/conventional-changelog/conventional-changelog-config-spec/) for details on available configuration options.
+You can also set command-line options in either configuration location. The
+[conventional-changelog-config-spec](https://github.com/conventional-changelog/conventional-changelog-config-spec/)
+describes shared changelog options, not tool-specific options such as [`skip`](#skipping-lifecycle-steps).
 
 ### Customizing CHANGELOG Generation
 
@@ -509,8 +510,19 @@ with a link to your Jira - assuming you have already installed [replace](https:/
 
 ### Skipping Lifecycle Steps
 
-You can skip any of the lifecycle steps (`bump`, `changelog`, `commit`, `tag`),
-by adding the following to your package.json:
+To skip a lifecycle step (`bump`, `changelog`, `commit`, or `tag`), set it to
+`true` under `skip`. For example, add this to `.versionrc.json` to skip changelog
+generation:
+
+```json
+{
+  "skip": {
+    "changelog": true
+  }
+}
+```
+
+For `package.json`, put the same `skip` object inside `commit-and-tag-version`:
 
 ```json
 {
@@ -522,7 +534,7 @@ by adding the following to your package.json:
 }
 ```
 
-To set these options via the command line, use `commit-and-tag-version --skip.changelog`
+To set the same option on the command line, use `commit-and-tag-version --skip.changelog`.
 
 When the `bump` step is skipped, no files are updated and the remaining steps use the current version. If you also pass an explicit version with `--release-as` (e.g. `--skip.bump --release-as 1.5.0`), the changelog, commit and tag use that version instead.
 
