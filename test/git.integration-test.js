@@ -290,9 +290,26 @@ describe('git', function () {
       verifyLogNotPrinted('all changed files');
     });
 
+    it('previews only staged edits with --commit-all', async function () {
+      mock({ bump: 'patch', changelog: 'release 1.0.1\n', tags: ['v1.0.0'] });
+      shell.exec('git add TRACKED.md');
+      await exec('--commit-all --dry-run');
+      verifyLogPrinted('existing staged edits');
+      verifyLogPrinted('TRACKED.md');
+      verifyLogNotPrinted('REMOVED.md');
+      expect(shell.exec('git diff --cached --name-only').stdout.trim()).toBe(
+        'TRACKED.md',
+      );
+    });
+
     it('stages nothing in dry-run mode', async function () {
       mock({ bump: 'patch', changelog: 'release 1.0.1\n', tags: ['v1.0.0'] });
       await exec('--stage-all --dry-run');
+      verifyLogPrinted('existing tracked edits');
+      verifyLogPrinted('REMOVED.md');
+      verifyLogPrinted('TRACKED.md');
+      verifyLogNotPrinted('UNTRACKED.md');
+      verifyLogNotPrinted('tracked and modified');
 
       expect(shell.exec('git diff --cached --name-only').stdout).toEqual('');
       expect(shell.exec('git log --oneline -n1').stdout).toMatch(
