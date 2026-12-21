@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [13.6.2](https://github.com/absolute-version/commit-and-tag-version/compare/v13.6.1...v13.6.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* bump package.json files that start with a byte order mark ([#397](https://github.com/absolute-version/commit-and-tag-version/issues/397)) ([5052a11](https://github.com/absolute-version/commit-and-tag-version/commit/5052a11b9c8231fe48db75bb14a7d9d0c1dbad71))
+
 ## [13.6.1](https://github.com/absolute-version/commit-and-tag-version/compare/v13.6.0...v13.6.1) (2026-12-18)
 
 
