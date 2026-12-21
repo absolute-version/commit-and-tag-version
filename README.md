@@ -51,6 +51,7 @@ _Having problems? Want to contribute? Join us on the [node-tooling community Sla
   - [Code Usage](#code-usage)
   - [FAQ](#faq)
     - [How is `commit-and-tag-version` different from `semantic-release`?](#how-is-commit-and-tag-version-different-from-semantic-release)
+    - [How can I run `commit-and-tag-version` in CI?](#how-can-i-run-commit-and-tag-version-in-ci)
     - [Should I always squash commits when merging PRs?](#should-i-always-squash-commits-when-merging-prs)
     - [Can I use `commit-and-tag-version` for additional metadata files, languages or version files?](#can-i-use-commit-and-tag-version-for-additional-metadata-files-languages-or-version-files)
       - [Custom `updater`s](#custom-updaters)
@@ -660,6 +661,22 @@ _TIP: Use the `silent` option to prevent `commit-and-tag-version` from printing 
 While both are based on the same foundation of structured commit messages, `commit-and-tag-version` takes a different approach by handling versioning, changelog generation, and git tagging for you **without** automatic pushing (to GitHub) or publishing (to an npm registry). Use of `commit-and-tag-version` only affects your local git repo - it doesn't affect remote resources at all. After you run `commit-and-tag-version`, you can review your release state, correct mistakes and follow the release strategy that makes the most sense for your codebase.
 
 We think they are both fantastic tools, and we encourage folks to use `semantic-release` instead of `commit-and-tag-version` if it makes sense for their use-case.
+
+### How can I run `commit-and-tag-version` in CI?
+
+Run the version bump **before** creating a GitHub or GitLab release. By default, `commit-and-tag-version` creates a local commit and an annotated tag.
+
+For example, start a manual job from a clean checkout of `main` with the full history and tags so the changelog can start at the previous release. Configure Git's `user.name` and `user.email` for the job. If the job can push to `main` and create tags, use the [local npm script](#as-a-local-npm-run-script):
+
+```sh
+npm ci
+npm run release
+git push --atomic --follow-tags origin HEAD:refs/heads/main
+```
+
+[`--atomic`](https://git-scm.com/docs/git-push) requires server support. If another commit lands on `main` and the branch update is rejected, the release tag won't be pushed either. Restart the job from the updated branch.
+
+After the push succeeds, create the GitHub or GitLab release using the existing tag on the release commit (`git describe --exact-match HEAD`).
 
 ### Should I always squash commits when merging PRs?
 
