@@ -1087,6 +1087,29 @@ describe('cli', function () {
       verifyPackageVersion({ writeFileSyncSpy, expectedVersion: '1.1.0' });
     });
 
+    it('bumps version # in a package.json that starts with a byte order mark', async function () {
+      mock({
+        bump: 'minor',
+        testFiles: [
+          {
+            path: 'package.json',
+            value: '\uFEFF{\n  "name": "foo",\n  "version": "1.0.0"\n}\n',
+          },
+        ],
+        tags: ['v1.0.0'],
+      });
+      await exec();
+
+      const call = findWriteFileCallForPath({
+        writeFileSyncSpy,
+        filename: 'package.json',
+      });
+      expect(call).toBeDefined();
+      expect(call[1]).toEqual(
+        '\uFEFF{\n  "name": "foo",\n  "version": "1.1.0"\n}\n',
+      );
+    });
+
     describe('custom `bumpFiles` support', function () {
       afterEach(unmock);
 
