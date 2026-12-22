@@ -1,0 +1,40 @@
+import { readVersion, writeVersion } from '../lib/updaters/types/python.js';
+
+describe('Python updater', function () {
+  describe.each([
+    ['target-version', '[tool.ruff]\ntarget-version = "py312"\n'],
+    ['required-version', '[tool.ruff]\nrequired-version = "0.14.0"\n'],
+    ['python_version', '[tool.mypy]\npython_version = "3.12"\n'],
+    ['minversion', '[tool.pytest.ini_options]\nminversion = "8.0"\n'],
+  ])('with %s above the project version', function (_key, toolSection) {
+    const contents = `${toolSection}\n[project]\nname = "test"\nversion = "1.0.0"\n`;
+
+    it('reads the project version', function () {
+      expect(readVersion(contents)).toEqual('1.0.0');
+    });
+
+    it('only bumps the project version', function () {
+      expect(writeVersion(contents, '1.1.0')).toEqual(
+        `${toolSection}\n[project]\nname = "test"\nversion = "1.1.0"\n`,
+      );
+    });
+  });
+
+  it.each([
+    ['version', '[project]\nversion = "1.0.0"\n'],
+    ['version without spaces', "[project]\nversion='1.0.0'\n"],
+    ['a quoted key', '[project]\n"version" = "1.0.0"\n'],
+    ['a dotted key', 'project.version = "1.0.0"\n'],
+    ['an inline table', 'project = { name = "test", version = "1.0.0" }\n'],
+    ['[tool.poetry]', '[tool.poetry]\nname = "test"\nversion = "1.0.0"\n'],
+    [
+      'CRLF line endings',
+      '[project]\r\nname = "test"\r\nversion = "1.0.0"\r\n',
+    ],
+  ])('bumps %s', function (_name, contents) {
+    expect(readVersion(contents)).toEqual('1.0.0');
+    expect(writeVersion(contents, '1.1.0')).toEqual(
+      contents.replace('1.0.0', '1.1.0'),
+    );
+  });
+});
