@@ -78,7 +78,7 @@
     "@vitest/eslint-plugin": "^1.6.28",
     "conventional-changelog-angular": "^9.4.1",
     "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
+    "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
     "istanbul-lib-instrument": "^6.0.3",
     "pirates": "^4.0.7",
