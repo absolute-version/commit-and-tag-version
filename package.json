@@ -62,7 +62,7 @@
     "conventional-changelog-config-spec": "2.1.0",
     "conventional-changelog-conventionalcommits": "10.4.1",
     "conventional-recommended-bump": "12.1.1",
-    "detect-indent": "^7.0.2",
+    "detect-indent": "^8.0.0",
     "detect-newline": "^4.0.1",
     "dotgitignore": "^2.1.0",
     "fast-xml-parser": "^5.12.1",
