@@ -561,6 +561,8 @@ If you want to commit generated artifacts in the release commit, you can use the
 }
 ```
 
+Use `--dry-run` with `--commit-all` to preview up to five existing staged text edits. With `--stage-all` the preview covers tracked edits in the working tree instead. The first changed line of each file is shown, with `(HEAD)` for removed lines. The preview excludes untracked files and release changes that have yet to be generated. It is omitted if Git cannot read the comparison or the patch exceeds 1 MiB.
+
 To stage and commit every change in the working tree instead, use the `--stage-all` flag (or `"stageAll": true` in your configuration). It runs `git add --all` before the release commit.
 
 > [!WARNING]
