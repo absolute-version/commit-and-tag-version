@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [13.6.3](https://github.com/absolute-version/commit-and-tag-version/compare/v13.6.2...v13.6.3) (2026-12-26)
+
+
+### Bug Fixes
+
+* bump packageFiles from the CLI or a config file, even if there are no bumpFiles set ([#409](https://github.com/absolute-version/commit-and-tag-version/issues/409)) ([11adf48](https://github.com/absolute-version/commit-and-tag-version/commit/11adf48ae0d0088c916d705ff903eb5b4f8fd1f0))
+* **csproj:** don't bump a commented out &lt;Version&gt; ([#408](https://github.com/absolute-version/commit-and-tag-version/issues/408)) ([659e5a6](https://github.com/absolute-version/commit-and-tag-version/commit/659e5a6f55468736eb8fe86f96afee9d39bdc5f0))
+* **maven:** only change the version when bumping pom.xml ([#407](https://github.com/absolute-version/commit-and-tag-version/issues/407)) ([8919b8f](https://github.com/absolute-version/commit-and-tag-version/commit/8919b8fd761fb6ee9ab7d583b48ff91fb5ee7089))
+* **python:** don't bump target-version or python_version in pyproject.toml ([#404](https://github.com/absolute-version/commit-and-tag-version/issues/404)) ([b2cab96](https://github.com/absolute-version/commit-and-tag-version/commit/b2cab96efae0cd93b899f886e937b3dc5032aff5))
+
 ## [13.6.2](https://github.com/absolute-version/commit-and-tag-version/compare/v13.6.1...v13.6.2) (2026-12-21)
 
 
