@@ -77,7 +77,7 @@
     "@vitest/coverage-istanbul": "^5.1.1",
     "@vitest/eslint-plugin": "^1.6.28",
     "conventional-changelog-angular": "^9.4.1",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
     "istanbul-lib-instrument": "^6.0.3",
