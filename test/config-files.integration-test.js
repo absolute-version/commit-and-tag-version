@@ -125,6 +125,37 @@ describe('config files', function () {
     process.argv = originalArgv;
   });
 
+  it('bumps `packageFiles` when no `bumpFiles` is configured', async function () {
+    mock({ bump: 'minor' });
+    fs.writeFileSync(
+      '.versionrc',
+      JSON.stringify({ packageFiles: ['pom.xml'] }),
+      'utf-8',
+    );
+    fs.writeFileSync(
+      'pom.xml',
+      '<project><version>1.0.0</version></project>',
+      'utf-8',
+    );
+
+    await exec();
+    expect(fs.readFileSync('pom.xml', 'utf-8')).toContain(
+      '<version>1.1.0</version>',
+    );
+    expect(JSON.parse(fs.readFileSync('package.json')).version).toBe('1.1.0');
+  });
+
+  it('bumps a file in both `packageFiles` and `bumpFiles` defaults once', async function () {
+    mock({ bump: 'minor' });
+    const info = vi.spyOn(console, 'info');
+    info.mockClear();
+
+    await exec();
+    expect(
+      info.mock.calls.filter(([message]) => message.includes('package.json')),
+    ).toHaveLength(1);
+  });
+
   it('evaluates a config-function from .versionrc.js', async function () {
     const issueUrlFormat = 'http://www.foo.com/{{id}}';
     const src = `module.exports = function() { return ${JSON.stringify({
