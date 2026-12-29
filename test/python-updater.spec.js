@@ -37,4 +37,19 @@ describe('Python updater', function () {
       contents.replace('1.0.0', '1.1.0'),
     );
   });
+
+  it.each([
+    ['an apostrophe in a comment', "version = '1.0.0' # don't edit\n"],
+    ['quotes in a comment', 'version = "1.0.0" # also in "docs/conf.py"\n'],
+    [
+      'another key',
+      'project = { name = "test", version = "1.0.0", license = "MIT" }\n',
+    ],
+    ['another argument', "setup(name='test', version='1.0.0', author='me')\n"],
+  ])('ends the version before %s', function (_name, contents) {
+    expect(readVersion(contents)).toEqual('1.0.0');
+    expect(writeVersion(contents, '1.1.0')).toEqual(
+      contents.replace('1.0.0', '1.1.0'),
+    );
+  });
 });
