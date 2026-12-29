@@ -59,7 +59,7 @@ export default async function standardVersion(argv) {
   let pkg;
   for (const packageFile of args.packageFiles) {
     const updater = resolveUpdaterObjectFromArgument(packageFile);
-    if (!updater) return;
+    if (!updater) continue;
     const pkgPath = path.resolve(process.cwd(), updater.filename);
     try {
       const contents = fs.readFileSync(pkgPath, 'utf8');
