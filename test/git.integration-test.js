@@ -314,6 +314,15 @@ describe('git', function () {
     await exec('-n');
   });
 
+  it('does not run git hooks if noVerify is set in code', async function () {
+    fs.writeFileSync('.git/hooks/pre-commit', '#!/bin/sh\nexit 1', 'utf-8');
+    fs.chmodSync('.git/hooks/pre-commit', '755');
+
+    mock({ bump: 'minor' });
+    await exec({ noVerify: true });
+    expect(shell.exec('git describe').stdout).toMatch(/v1\.1\.0/);
+  });
+
   it('replaces tags if version not bumped', async function () {
     mock({ bump: 'minor', tags: ['v1.0.0'] });
     await exec({});
