@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [13.6.4](https://github.com/absolute-version/commit-and-tag-version/compare/v13.6.3...v13.6.4) (2027-01-02)
+
+
+### Bug Fixes
+
+* exit with an error for unknown command line options ([#411](https://github.com/absolute-version/commit-and-tag-version/issues/411)) ([6e74a0e](https://github.com/absolute-version/commit-and-tag-version/commit/6e74a0eb0fd644cf880c4521b43a488e0e66cff1))
+* **gradle:** end the version at the first matching quote ([#422](https://github.com/absolute-version/commit-and-tag-version/issues/422)) ([3357a98](https://github.com/absolute-version/commit-and-tag-version/commit/3357a98624125d3351edeabf321c2c6589f3ae12))
+* **python:** don't bump a commented out version ([#416](https://github.com/absolute-version/commit-and-tag-version/issues/416)) ([fad4d4d](https://github.com/absolute-version/commit-and-tag-version/commit/fad4d4dfe37f3b62d6689402543ef711489b0c29))
+* **python:** end the version at the first matching quote ([#417](https://github.com/absolute-version/commit-and-tag-version/issues/417)) ([baa0a9e](https://github.com/absolute-version/commit-and-tag-version/commit/baa0a9e4a423d06692b175dea9e837255dc8191a))
+* skip git hooks when noVerify is set in code ([#419](https://github.com/absolute-version/commit-and-tag-version/issues/419)) ([0224f91](https://github.com/absolute-version/commit-and-tag-version/commit/0224f912351a760422e1717761a1181bc18e4b2b))
+* **yaml:** only change the version when bumping YAML files ([#421](https://github.com/absolute-version/commit-and-tag-version/issues/421)) ([8d26925](https://github.com/absolute-version/commit-and-tag-version/commit/8d2692573b389aa2fd94893b437e110d22b5a955))
+
 ## [13.6.3](https://github.com/absolute-version/commit-and-tag-version/compare/v13.6.2...v13.6.3) (2026-12-26)
 
 
