@@ -6,8 +6,8 @@ import { spawnSync } from 'child_process';
 const commandUrl = new URL('../command.js', import.meta.url).href;
 
 // Parse real CLI options in a fresh process, without running any release steps.
-function parseConfiguration(cwd, args = []) {
-  const result = spawnSync(
+function runCommand(cwd, args) {
+  return spawnSync(
     process.execPath,
     [
       '--input-type=module',
@@ -19,6 +19,10 @@ function parseConfiguration(cwd, args = []) {
     ],
     { cwd, encoding: 'utf8' },
   );
+}
+
+function parseConfiguration(cwd, args = []) {
+  const result = runCommand(cwd, args);
   expect(result.error).toBeUndefined();
   expect(result.status).toBe(0);
   return { options: JSON.parse(result.stdout), stderr: result.stderr };
@@ -135,6 +139,63 @@ describe('configuration CLI precedence', function () {
     writeConfig('.versionrc.json', { 'tag-prefix': 'default@v' });
     const { options, stderr } = parseConfiguration(tmpDir);
     expect(options.tagPrefix).toBe('default@v');
+    expect(stderr).toBe('');
+  });
+
+  it.each([['--dryrun'], ['--dr-run'], ['--no-changelog'], ['-x']])(
+    'exits with an error for the unknown option %s',
+    function (flag) {
+      const result = runCommand(tmpDir, [flag]);
+      expect(result.status).toBe(1);
+      expect(result.stdout).toBe('');
+      expect(result.stderr).toMatch(/Unknown arguments?: /);
+    },
+  );
+
+  it('accepts aliases, negated and nested options', function () {
+    const { options, stderr } = parseConfiguration(tmpDir, [
+      '-r',
+      'minor',
+      '--dryRun',
+      '--no-verify',
+      '--no-git-tag-fallback',
+      '--skip.changelog',
+      '--scripts.prebump=./bump.sh',
+      '--parserOpts.headerPattern=x',
+      '--writerOpts.groupBy=scope',
+      '--gitRawCommitsOpts.since=2026-01-01',
+      '--context.host=https://example.com',
+      '--issuePrefixes=GH-',
+      '--verbose',
+    ]);
+    expect(options).toMatchObject({
+      releaseAs: 'minor',
+      dryRun: true,
+      verify: false,
+      gitTagFallback: false,
+      skip: { changelog: true },
+      scripts: { prebump: './bump.sh' },
+      parserOpts: { headerPattern: 'x' },
+      writerOpts: { groupBy: 'scope' },
+      gitRawCommitsOpts: { since: '2026-01-01' },
+      context: { host: 'https://example.com' },
+      issuePrefixes: ['GH-'],
+      verbose: true,
+    });
+    expect(stderr).toBe('');
+  });
+
+  it('allows other keys in configuration files', function () {
+    writeConfig('.versionrc.json', { $schema: './schema.json', custom: 1 });
+    writeConfig('package.json', {
+      'commit-and-tag-version': { 'my-key': true, 'tag-prefix': 'pkg@v' },
+    });
+    const { options, stderr } = parseConfiguration(tmpDir);
+    expect(options).toMatchObject({
+      custom: 1,
+      'my-key': true,
+      tagPrefix: 'pkg@v',
+    });
     expect(stderr).toBe('');
   });
 });

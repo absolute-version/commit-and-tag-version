@@ -171,11 +171,7 @@ const yargs = createYargs(hideBin(process.argv))
     '$0 -m "%s: see changelog for details"',
     'Update changelog and tag release with custom commit message',
   )
-  .pkgConf('standard-version')
-  .pkgConf('commit-and-tag-version')
   .wrap(97);
-
-yargs.config(getConfiguration(yargs.argv.config));
 
 Object.keys(spec.properties).forEach((propertyKey) => {
   const property = spec.properties[propertyKey];
@@ -186,5 +182,32 @@ Object.keys(spec.properties).forEach((propertyKey) => {
     group: 'Preset Configuration:',
   });
 });
+
+/**
+ * Options without a documented flag, which also work on the command line
+ * (e.g. `--parserOpts.headerPattern`, or `--no-verify`, parsed as `verify`).
+ */
+[
+  'verify',
+  'verbose',
+  'context',
+  'parser',
+  'parserOpts',
+  'writer',
+  'writerOpts',
+  'commits',
+  'gitRawCommitsOpts',
+  'outputUnreleased',
+].forEach((key) => yargs.option(key, { hidden: true }));
+
+// Reject unknown options before any configuration is loaded, so that only the
+// command line is checked: configuration files may contain other keys.
+yargs.strictOptions().parse();
+
+yargs
+  .strictOptions(false)
+  .pkgConf('standard-version')
+  .pkgConf('commit-and-tag-version');
+yargs.config(getConfiguration(yargs.argv.config));
 
 export default yargs;
