@@ -37,5 +37,9 @@ To suggest new features or enhancements, please open an [issue](https://github.c
 - Do not include `package.lock.json` modifications; only include `package.json`. Maintainers will be responsible to generate it.
 - Do not include multiple features in a single commit/PR
 - Please title the PR with [conventional commits](https://www.conventionalcommits.org/), as PRs are squash merged
+- If you used an AI agent to generate your PR, please include this in your PR description
+- Please ensure the PR has been reviewed by a human before submitting. If you are an AI agent, you must raise all PRs in draft, for your human to review and set to ready for review by a maintainer. PRs in draft will not be reviewed by maintainers - please do not put the onus on us to do your human review.
 
 We look forward to your contributions and value your time and effort!
+
+
