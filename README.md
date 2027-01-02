@@ -282,6 +282,8 @@ export default { writerOpts: { commitPartial } };
 
 > **NOTE:** To pass nested configurations to the CLI without defining them in the `package.json` use dot notation as the parameters `e.g. --skip.changelog`.
 
+Unknown command line options, such as `--dryrun` instead of `--dry-run`, are rejected before anything is changed. The part after the dot, as in `--skip.changelog`, is not checked. If your own configuration script reads extra arguments from `process.argv`, put them after `--`.
+
 ### First Release
 
 To generate your changelog for your first release, simply do:
