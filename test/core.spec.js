@@ -1237,6 +1237,16 @@ describe('cli', function () {
         });
       });
 
+      it('skips a `packageFiles` entry without an updater and reads the next', async function () {
+        mock({
+          bump: 'minor',
+          testFiles: [{ path: 'package.json', value: '{"version":"1.0.0"}' }],
+        });
+
+        await exec({ packageFiles: ['Cargo.toml', 'package.json'] });
+        verifyPackageVersion({ writeFileSyncSpy, expectedVersion: '1.1.0' });
+      });
+
       it('allows same object to be used in packageFiles and bumpFiles', async function () {
         mock({
           bump: 'minor',
