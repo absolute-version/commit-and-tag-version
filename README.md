@@ -592,6 +592,25 @@ If you do not want to have any tag prefix you can use the `-t` flag and provide 
 
 > Note: simply -t or --tag-prefix without any value will fallback to the default 'v'
 
+### Release commit and tag messages
+
+Use `releaseCommitMessageFormat` to set both the release commit message and the
+annotated tag message. For example, in `.versionrc.json`:
+
+```json
+{
+  "tagPrefix": "release-",
+  "releaseCommitMessageFormat": "Release {{currentTag}}"
+}
+```
+
+For version `1.2.3`, this creates the tag `release-1.2.3` and uses `Release 1.2.3`
+for both messages. The only placeholder is `{{currentTag}}`. It expands to the
+version without the tag prefix. The format cannot insert the changelog contents.
+
+You can also pass `--releaseCommitMessageFormat "Release {{currentTag}}"` on the
+command line.
+
 ### Tag replacement
 
 If you've already run `commit-and-tag-version` when creating your release, you may want to alter the release content and changelog without bumping

@@ -11,7 +11,8 @@ const yargs = createYargs(hideBin(process.argv))
     array: true,
   })
   .option('bumpFiles', {
-    default: defaults.bumpFiles,
+    // no yargs default: it would override the `packageFiles` merge in index.js
+    defaultDescription: JSON.stringify(defaults.bumpFiles),
     array: true,
   })
   .option('release-as', {

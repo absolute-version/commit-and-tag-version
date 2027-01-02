@@ -50,7 +50,9 @@ export default async function standardVersion(argv) {
    * If an argument for `packageFiles` provided, we include it as a "default" `bumpFile`.
    */
   if (argv.packageFiles) {
-    defaults.bumpFiles = defaults.bumpFiles.concat(argv.packageFiles);
+    defaults.bumpFiles = [
+      ...new Set(defaults.bumpFiles.concat(argv.packageFiles)),
+    ];
   }
 
   const args = Object.assign({}, defaults, argv);
